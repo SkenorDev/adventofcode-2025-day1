@@ -49,17 +49,22 @@ int main() {
             input = input + (buffer[2]- '0')*10;
              input = input + (buffer[3]- '0');
         }
-        current+=mod*input;
+        
+      for (int i = 0; i < input; i++) {
+    current += mod;
 
-       while(current<0){
-            current+=100;
-        }
-        while(current>99){
-            current-=100;
-        }
-        if(current==0){
-            password++;
-        }
+    if (current < 0) {
+        current = 99;
+    }
+    if (current > 99) {
+        current = 0;
+    }
+
+    if (current == 0) {
+        password++;
+    }
+}
+
         if (*ptr == '\n') {
             ptr++;
         }
